@@ -3,10 +3,10 @@
 Summary:    SWH LV2 plugins converted from LADSPA
 Name:       swh-lv2
 Version:    1.0.16
-Release:    1
+Release:    2
 License:    GPLv2+
 Group:      Sound
-URL:        https://plugin.org.uk/
+URL:        https://github.com/swh/lv2
 #Source0:    http://plugin.org.uk/lv2/%{name}-%{version}.tar.gz
 Source0:    https://github.com/swh/lv2/archive/refs/tags/v%{version}/lv2-%{version}.tar.gz
 BuildRequires:	make

@@ -1,0 +1,36 @@
+diff -rupN lv2-1.0.16.old/plugins/sc2-swh.lv2/plugin.xml lv2-1.0.16/plugins/sc2-swh.lv2/plugin.xml
+--- lv2-1.0.16.old/plugins/sc2-swh.lv2/plugin.xml	2016-01-04 16:42:33.000000000 +0100
++++ lv2-1.0.16/plugins/sc2-swh.lv2/plugin.xml	2025-08-12 15:54:34.651141975 +0200
+@@ -124,7 +124,7 @@
+       <range min="0" max="+24"/>
+     </port>
+ 
+-    <port label="sidechain" dir="input" type="audio">
++    <port label="sidechain" dir="input" type="audio" sidechain="true">
+       <name>Sidechain</name>
+     </port>
+ 
+diff -rupN lv2-1.0.16.old/plugins/sc3-swh.lv2/plugin.xml lv2-1.0.16/plugins/sc3-swh.lv2/plugin.xml
+--- lv2-1.0.16.old/plugins/sc3-swh.lv2/plugin.xml	2016-01-04 16:42:33.000000000 +0100
++++ lv2-1.0.16/plugins/sc3-swh.lv2/plugin.xml	2025-08-12 15:55:09.249421590 +0200
+@@ -139,7 +139,7 @@
+ 
+     <group label="sidechain" type="MonoGroup" sidechain-of="main_in"/>
+ 
+-    <port label="sidechain" dir="input" type="audio" group="sidechain" role="centerChannel">
++    <port label="sidechain" dir="input" type="audio" group="sidechain" role="centerChannel" sidechain="true">
+       <name>Sidechain</name>
+     </port>
+ 
+diff -rupN lv2-1.0.16.old/xslt/turtle.xsl lv2-1.0.16/xslt/turtle.xsl
+--- lv2-1.0.16.old/xslt/turtle.xsl	2016-01-04 16:42:33.000000000 +0100
++++ lv2-1.0.16/xslt/turtle.xsl	2025-08-12 15:56:14.938183711 +0200
+@@ -80,6 +80,8 @@ swh:<xsl:value-of select="$pluglabel"/>
+      :portProperty :toggled ;</xsl:if>
+      <xsl:if test="contains(@hint, 'causes_artifacts')">
+      :portProperty :causesArtifacts ;</xsl:if>
++     <xsl:if test="contains(@sidechain, 'true')">
++     :portProperty :isSideChain ;</xsl:if>
+      <xsl:if test="@group">
+      pg:inGroup swh:<xsl:value-of select="$pluglabel"/>-<xsl:value-of select="@group"/> ;
+      pg:role pg:<xsl:value-of select="@role"/> ;</xsl:if>

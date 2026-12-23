@@ -1,0 +1,12 @@
+diff -rupN lv2-1.0.16.old/plugins/hermes_filter-swh.lv2/plugin.xml lv2-1.0.16/plugins/hermes_filter-swh.lv2/plugin.xml
+--- lv2-1.0.16.old/plugins/hermes_filter-swh.lv2/plugin.xml	2016-01-04 16:42:33.000000000 +0100
++++ lv2-1.0.16/plugins/hermes_filter-swh.lv2/plugin.xml	2025-08-12 16:22:39.547761713 +0200
+@@ -168,7 +168,7 @@ lfo2_d = blo_h_new(tables, BLO_SINE, (fl
+ xover_b1_data = calloc(1, sizeof(sv_filter));
+ xover_b2_data = calloc(1, sizeof(sv_filter));
+ 
+-dela_data = malloc(3 * sizeof(float));
++dela_data = malloc(3 * sizeof(float *));
+ dela_pos = malloc(3 * sizeof(int));
+ filt_data = malloc(3 * sizeof(sv_filter *));
+ for (i = 0; i &lt; 3; i++) {

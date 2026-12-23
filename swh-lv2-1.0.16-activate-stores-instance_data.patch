@@ -1,0 +1,12 @@
+diff -rupN lv2-1.0.16.old/xslt/source.xsl lv2-1.0.16/xslt/source.xsl
+--- lv2-1.0.16.old/xslt/source.xsl	2016-01-04 16:42:33.000000000 +0100
++++ lv2-1.0.16/xslt/source.xsl	2026-12-23 11:57:23.745339526 +0100
+@@ -62,6 +62,8 @@ static void activate<xsl:value-of select
+   <xsl:for-each select="instance-data">  <xsl:value-of select="@type"/><xsl:text> </xsl:text><xsl:value-of select="@label"/> __attribute__ ((unused)) = plugin_data-><xsl:value-of select="@label"/>;
+   </xsl:for-each>
+ <xsl:value-of select="callback[@event='activate']" />
++  <xsl:text>  </xsl:text><xsl:for-each select="instance-data">plugin_data-><xsl:value-of select="@label"/> = <xsl:value-of select="@label"/>;
++  </xsl:for-each>
+ }
+ </xsl:if>
+ 
